@@ -9,23 +9,21 @@
 
 LuaShield transforms readable Lua source code into unbreakable bytecode through a sophisticated 8-phase obfuscation pipeline. Unlike amateur tools, it combines cryptographic strength with real-world deployment patterns used in commercial software protection.
 
-## Why LuaShield Over Competitors
+## Security Features
 
-| Feature | LuaShield | Luraph | MoonC | LuaEnc |
-|---------|-----------|--------|-------|--------|
-| **Key Space** | 256-bit (2^256) | ~16-bit (65K) | ~64-bit | ~32-bit |
-| **String Authentication** | HMAC-SHA256 verified | None | Weak checksum | None |
-| **Nonce Per String** | Yes (32-bit random) | No | No | No |
-| **LFSR Keystream** | 32-bit Galois | None | Basic | None |
-| **KDF** | SHA256-derived per-string | Hardcoded keys | Static key | Static key |
-| **Anti-Tampering** | Integrity + Dead-man switch | Basic | Minimal | None |
-| **VM Bytecode** | Custom RISC-like | Yes | Yes | No |
-| **Identifier Renaming** | Confusing + Hash modes | Limited | Basic | Limited |
-| **Minification** | Mandatory comment removal | Optional | Manual | Optional |
-| **Runtime Performance** | Optimized | Slower | Average | Good |
-| **Brute-Force Resistance** | 3.6 billion years | <1ms | Hours | Minutes |
+LuaShield implements cryptographic hardening that most Lua obfuscators lack:
 
-**Bottom Line:** LuaShield uses actual cryptographic primitives (SHA-256, HMAC, KDF). Luraph, MoonSec, and similar tools use XOR with hardcoded keys—broken by any competent reverse engineer in minutes.
+| Feature | LuaShield | Typical Alternatives |
+|---------|-----------|----------------------|
+| **Key Derivation** | SHA256-KDF per string | Hardcoded or static keys |
+| **String Nonce** | 32-bit random per string | Not applicable (deterministic) |
+| **Authentication** | HMAC-SHA256 per string | No integrity verification |
+| **LFSR Keystream** | 32-bit Galois feedback | Simplified or absent |
+| **Anti-Tampering** | Integrity checks + dead-man switch | Basic or missing |
+| **Identifier Obfuscation** | Confusing character sets + hash modes | Limited renaming |
+| **Comment Stripping** | Mandatory in all modes | Often optional |
+
+The difference: LuaShield uses actual cryptographic standards (FIPS 180-4, HMAC) instead of simple XOR loops. This means resistance to known-plaintext attacks and tampering detection—not just "hard to read."
 
 ## Security Specifications
 
